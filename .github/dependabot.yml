@@ -1,0 +1,11 @@
+# Dependabot memeriksa paket Composer tiap minggu dan membuka pull request
+# bila ada versi baru, supaya celah keamanan tidak menumpuk lagi.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /ci
+    schedule:
+      interval: weekly
+    groups:
+      composer:
+        patterns: ["*"]
