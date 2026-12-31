@@ -9,3 +9,10 @@ updates:
     groups:
       composer:
         patterns: ["*"]
+    # PHPUnit 10+ butuh PHP lebih baru dan PHPUnit 12/13 tidak didukung CodeIgniter 4.7
+    # (hanya ^10.5.16 || ^11.2). PHPUnit hanya alat tes, tidak ikut ke server.
+    # ignore juga menahan security update versi besar untuk paket ini.
+    # shortcut: hapus blok ignore ini saat naik ke PHP 8.4 dan CodeIgniter yang mendukung PHPUnit baru.
+    ignore:
+      - dependency-name: "phpunit/phpunit"
+        update-types: ["version-update:semver-major"]
